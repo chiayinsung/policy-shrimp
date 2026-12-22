@@ -339,8 +339,8 @@ def main():
         except Exception:
             continue
         old = det.get('text', '')
-        new = v.get('text', '')
-        if new and new != old:
+        new = M.clean_body_text(v.get('text', '')) or M.clean_body_text(old)
+        if new != old:
             det['text'] = new
             det['attachments'] = v.get('attachments', det.get('attachments', []))
             det['cleanedAt'] = M.collected_date()

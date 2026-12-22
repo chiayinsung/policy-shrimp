@@ -1,27 +1,27 @@
 {
  "generatedAt": "2026-12-22",
  "stats": {
-  "total_policies": 747,
-  "unique_urls": 786,
-  "fetch_ok": 786,
+  "total_policies": 750,
+  "unique_urls": 789,
+  "fetch_ok": 789,
   "fetch_failed": 0,
   "date_fixed": 62,
   "wenhao_fixed": 79,
   "org_fixed": 395,
   "title_fixed": 56,
-  "effect_fixed": 747,
+  "effect_fixed": 748,
   "doctype_fixed": 642,
-  "effective_date_found": 73,
-  "text_cleaned": 5,
-  "verified_policies": 362,
-  "unverified_policies": 385,
+  "effective_date_found": 74,
+  "text_cleaned": 19,
+  "verified_policies": 364,
+  "unverified_policies": 386,
   "static_patched": {
    "政策数据V7.js": 248,
    "v6-db.js": 22,
    "policy-db.js": 39,
    "feed-db.js": 87
   },
-  "detailsCleanedTotal": 738
+  "detailsCleanedTotal": 748
  },
- "exceptionCount": 741
+ "exceptionCount": 743
 }

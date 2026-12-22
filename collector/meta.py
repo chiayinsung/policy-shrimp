@@ -284,14 +284,42 @@ def parse_expiry_date(text):
     return ''
 
 
-def parse_written_date_from_body(text):
-    """成文日期：正文落款处（末尾）的日期，而非正文中间的日期。"""
+def parse_written_date_from_body(text, publish_date=''):
+    """成文日期：正文落款/公布日期；排除未来施行日期、有效期及正文引用的历史文件日期。"""
     s = norm_space(text)
-    tail = s[-900:]
-    dates = DATE_ANY.findall(tail)
-    if dates:
-        last = dates[-1]
-        return parse_date('%s年%s月%s日' % last)
+    today = today_cst().strftime('%Y-%m-%d')
+    pub = parse_date(publish_date) or ''
+    limit = pub or today
+    # 成文日期不得晚于发布日期，也不得早于发布日期一年以上（避免误取正文引用的旧文件日期）
+    min_allowed = ''
+    if pub:
+        try:
+            dt = datetime.strptime(pub, '%Y-%m-%d') - timedelta(days=366)
+            min_allowed = dt.strftime('%Y-%m-%d')
+        except Exception:
+            pass
+
+    def acceptable(d):
+        if not d or d > limit or d > today:
+            return False
+        return not (min_allowed and d < min_allowed)
+
+    # 明确公布/签发日期优先（如"（2026年8月20日……令2026年第4号公布 自2027年1月1日起施行）"）
+    m = re.search(r'(20\d{2}年\d{1,2}月\d{1,2}日)\s*[^。；;]{0,80}?(?:公布|签发|印发|通过|发布)', s[:1200])
+    if m:
+        d = parse_date(m.group(1))
+        if acceptable(d):
+            return d
+    # 从正文末尾倒序寻找落款日期，排除施行/实施/生效/有效期/截止/过渡期语境
+    tail = s[-1200:]
+    for m in reversed(list(DATE_ANY.finditer(tail))):
+        d = parse_date('%s年%s月%s日' % m.groups())
+        if not acceptable(d):
+            continue
+        ctx = tail[max(0, m.start() - 40): min(len(tail), m.end() + 40)]
+        if re.search(r'自\s*20\d{2}年\d{1,2}月\d{1,2}日\s*起\s*(?:施行|实施|执行|生效)|生效日期|实施日期|施行日期|有效期|截止|过渡期|废止|修订|原', ctx):
+            continue
+        return d
     return ''
 
 
@@ -319,6 +347,10 @@ REMOVE_TAGS = ['script', 'style', 'noscript', 'iframe', 'svg', 'nav', 'header', 
 NOISE_CLASS = re.compile(r'(share|bdshare|qrcode|footer|header|nav|breadcrumb|toolbar|pager|print|comment|sidebar|copyright|relation|recommend|guide|pop|ad_|adv)', re.I)
 CSS_RULE = re.compile(r'\.[A-Za-z_#][\w\-.\s,>:]*\{[^}]{0,600}\}')
 JS_FRAG = re.compile(r'\b(function\s*\(|var\s+\w+\s*=|document\.getElementById|window\.location|\$\(|\.innerText|\.style\.|if\s*\(|return\s+)')
+TRACK_VER = re.compile(r'^20\d{2}-\d+\.\d+\.\d+')
+BASE64_TOKEN = re.compile(r'^[A-Za-z0-9+/=]{32,}$')
+NAV_BREADCRUMB = re.compile(r'^首页\s*[>＞]')
+BOILER_TAIL = re.compile(r'字号[:：]|打印\s*\|【我要纠错】|责任编辑[:：]|相关稿件')
 
 
 def clean_body_text(raw):
@@ -334,6 +366,10 @@ def clean_body_text(raw):
         if len(ln) < 6:
             continue
         if JS_FRAG.search(ln) and ('{' in ln or '(' in ln or '=' in ln):
+            continue
+        if TRACK_VER.match(ln) or BASE64_TOKEN.match(ln):
+            continue
+        if NAV_BREADCRUMB.match(ln) or BOILER_TAIL.search(ln):
             continue
         if BOILERPLATE.match(ln):
             continue
@@ -455,6 +491,17 @@ def extract_from_json_api(data, url=''):
         out['wenhao'] = norm_wenhao(d['documentNo'])
     if d.get('publishDate'):
         out['publish_date'] = parse_date(d['publishDate'])
+    caption = norm_space(d.get('caption') or '')
+    if caption:
+        out['caption'] = caption
+        m = re.search(r'(20\d{2}年\d{1,2}月\d{1,2}日)\s*[^。；;]{0,80}?(?:公布|通过|签发)', caption)
+        if m:
+            out['written_date'] = parse_date(m.group(1))
+        m2 = re.search(r'自\s*(20\d{2}年\d{1,2}月\d{1,2}日)\s*起\s*(?:施行|实施|执行|生效)', caption)
+        if m2:
+            out['effective_date'] = parse_date(m2.group(1))
+    if d.get('builddate') and not out.get('written_date'):
+        out['written_date'] = parse_date(d['builddate'])
     clob = d.get('docClob') or ''
     out['_raw_body'] = clean_body_text(clob)
     if d.get('docSource'):
@@ -509,6 +556,7 @@ def extract_metadata(url, response=None, api_data=None, list_hint=None, fallback
     written = ''
     for val, src in [(labels.get('成文日期'), '页面标注:成文日期'),
                      (labels.get('发文日期'), '页面标注:发文日期'),
+                     (api.get('written_date'), '官方接口:公布/成文日期'),
                      (meta.get('written_date'), 'meta.WrittenDate')]:
         d = parse_date(val)
         if d:
@@ -516,10 +564,11 @@ def extract_metadata(url, response=None, api_data=None, list_hint=None, fallback
             sources.append('writtenDate:' + wsrc)
             break
     if not written:
-        written = parse_written_date_from_body(text)
+        written = parse_written_date_from_body(text, publish)
 
     effective = ''
-    for val in [labels.get('生效日期'), labels.get('实施日期'), labels.get('施行日期'), meta.get('effective_date')]:
+    for val in [labels.get('生效日期'), labels.get('实施日期'), labels.get('施行日期'),
+                api.get('effective_date'), meta.get('effective_date')]:
         d = parse_date(val)
         if d:
             effective = d
