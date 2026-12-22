@@ -1,0 +1,431 @@
+{
+ "schema": "policyshrimp-updatelog-v1",
+ "lastRun": "2026-12-21 17:31:25",
+ "note": "初始状态：由现有 V7.1 静态库迁移生成，尚未经过云端定时任务。首次 GitHub Actions 运行后将追加真实采集记录。",
+ "runs": [
+  {
+   "runAt": "2026-12-21 17:31:25",
+   "trigger": "schedule",
+   "successSources": [
+    "gov",
+    "pbc",
+    "mof",
+    "ndrc",
+    "nfra"
+   ],
+   "failedSources": [],
+   "sourceStats": [
+    {
+     "id": "gov",
+     "name": "中国政府网（国务院）",
+     "candidates": 2288,
+     "pages": 22,
+     "raw": 3156
+    },
+    {
+     "id": "pbc",
+     "name": "中国人民银行",
+     "candidates": 19,
+     "pages": 1,
+     "raw": 19
+    },
+    {
+     "id": "mof",
+     "name": "财政部",
+     "candidates": 59,
+     "pages": 3,
+     "raw": 59
+    },
+    {
+     "id": "ndrc",
+     "name": "国家发展改革委",
+     "candidates": 50,
+     "pages": 1,
+     "raw": 50
+    },
+    {
+     "id": "nfra",
+     "name": "国家金融监督管理总局",
+     "candidates": 8,
+     "pages": 4,
+     "raw": 44
+    }
+   ],
+   "newCount": 0,
+   "updatedCount": 0,
+   "removedCount": 0,
+   "errors": [
+    {
+     "source": "mof",
+     "msg": "正文抓取为空，跳过",
+     "url": "http://kjs.mof.gov.cn/zhengcefabu/202612/t20261215_4006613.htm"
+    },
+    {
+     "source": "mof",
+     "msg": "正文抓取为空，跳过",
+     "url": "http://nys.mof.gov.cn/czpjZhengCeFaBu_2_2/202611/t20261124_4005326.htm"
+    },
+    {
+     "source": "mof",
+     "msg": "正文抓取为空，跳过",
+     "url": "http://zyhj.mof.gov.cn/zcfb/202611/t20261103_4003960.htm"
+    },
+    {
+     "source": "mof",
+     "msg": "正文抓取为空，跳过",
+     "url": "http://jkw.mof.gov.cn/zhengcefabu/202610/t20261014_4002838.htm"
+    },
+    {
+     "source": "mof",
+     "msg": "正文抓取为空，跳过",
+     "url": "http://jrs.mof.gov.cn/zhengcefabu/phjr/202609/t20260929_3998312.htm"
+    },
+    {
+     "source": "mof",
+     "msg": "正文抓取为空，跳过",
+     "url": "http://jrs.mof.gov.cn/zhengcefabu/phjr/202609/t20260911_3997257.htm"
+    },
+    {
+     "source": "mof",
+     "msg": "正文抓取为空，跳过",
+     "url": "http://jkw.mof.gov.cn/zhengcefabu/202609/t20260901_3996425.htm"
+    },
+    {
+     "source": "mof",
+     "msg": "正文抓取为空，跳过",
+     "url": "http://kjs.mof.gov.cn/zhengcefabu/202608/t20260827_3996207.htm"
+    },
+    {
+     "source": "mof",
+     "msg": "正文抓取为空，跳过",
+     "url": "http://kjs.mof.gov.cn/zhengcefabu/202608/t20260805_3994927.htm"
+    },
+    {
+     "source": "mof",
+     "msg": "正文抓取为空，跳过",
+     "url": "http://jrs.mof.gov.cn/zhengcefabu/gszl/202607/t20260731_3994642.htm"
+    },
+    {
+     "source": "mof",
+     "msg": "正文抓取为空，跳过",
+     "url": "http://kjs.mof.gov.cn/zhengcefabu/202606/t20260630_3992536.htm"
+    },
+    {
+     "source": "mof",
+     "msg": "正文抓取为空，跳过",
+     "url": "http://kjs.mof.gov.cn/zhengcefabu/202606/t20260615_3991686.htm"
+    },
+    {
+     "source": "mof",
+     "msg": "正文抓取为空，跳过",
+     "url": "http://zwgls.mof.gov.cn/zcgz/202604/t20260424_3988356.htm"
+    },
+    {
+     "source": "mof",
+     "msg": "正文抓取为空，跳过",
+     "url": "http://nys.mof.gov.cn/czpjZhengCeFaBu_2_2/202603/t20260302_3984471.htm"
+    },
+    {
+     "source": "mof",
+     "msg": "正文抓取为空，跳过",
+     "url": "http://jrs.mof.gov.cn/zhengcefabu/phjr/202601/t20260119_3982164.htm"
+    },
+    {
+     "source": "mof",
+     "msg": "正文抓取为空，跳过",
+     "url": "http://jrs.mof.gov.cn/zhengcefabu/phjr/202601/t20260119_3982163.htm"
+    },
+    {
+     "source": "mof",
+     "msg": "正文抓取为空，跳过",
+     "url": "http://jrs.mof.gov.cn/zhengcefabu/phjr/202601/t20260119_3982162.htm"
+    },
+    {
+     "source": "mof",
+     "msg": "正文抓取为空，跳过",
+     "url": "http://jrs.mof.gov.cn/zhengcefabu/phjr/202601/t20260119_3982160.htm"
+    },
+    {
+     "source": "mof",
+     "msg": "正文抓取为空，跳过",
+     "url": "http://jrs.mof.gov.cn/zhengcefabu/phjr/202601/t20260119_3982158.htm"
+    },
+    {
+     "source": "mof",
+     "msg": "正文抓取为空，跳过",
+     "url": "http://zyhj.mof.gov.cn/zcfb/202601/t20260114_3981840.htm"
+    },
+    {
+     "source": "mof",
+     "msg": "正文抓取为空，跳过",
+     "url": "http://kjs.mof.gov.cn/zhengcefabu/202601/t20260112_3981685.htm"
+    },
+    {
+     "source": "mof",
+     "msg": "正文抓取为空，跳过",
+     "url": "http://jrs.mof.gov.cn/zhengcefabu/phjr/202512/t20251226_3980395.htm"
+    },
+    {
+     "source": "mof",
+     "msg": "正文抓取为空，跳过",
+     "url": "http://kjs.mof.gov.cn/zhengcefabu/202512/t20251225_3980202.htm"
+    },
+    {
+     "source": "mof",
+     "msg": "正文抓取为空，跳过",
+     "url": "http://jkw.mof.gov.cn/zhengcefabu/202512/t20251223_3979974.htm"
+    },
+    {
+     "source": "mof",
+     "msg": "正文抓取为空，跳过",
+     "url": "http://kjs.mof.gov.cn/zhengcefabu/202512/t20251218_3979556.htm"
+    },
+    {
+     "source": "mof",
+     "msg": "正文抓取为空，跳过",
+     "url": "http://kjs.mof.gov.cn/zhengcefabu/202511/t20251128_3977776.htm"
+    },
+    {
+     "source": "mof",
+     "msg": "正文抓取为空，跳过",
+     "url": "http://kjs.mof.gov.cn/zhengcefabu/202511/t20251110_3976068.htm"
+    },
+    {
+     "source": "mof",
+     "msg": "正文抓取为空，跳过",
+     "url": "http://kjs.mof.gov.cn/zhengcefabu/202511/t20251106_3975857.htm"
+    },
+    {
+     "source": "mof",
+     "msg": "正文抓取为空，跳过",
+     "url": "http://zcgls.mof.gov.cn/zhengcefabu/202510/t20251031_3975390.htm"
+    }
+   ],
+   "beforeCount": 727,
+   "afterCount": 727
+  },
+  {
+   "runAt": "2026-12-21 17:23:42",
+   "trigger": "schedule",
+   "successSources": [
+    "gov",
+    "pbc",
+    "mof",
+    "ndrc",
+    "nfra"
+   ],
+   "failedSources": [],
+   "sourceStats": [
+    {
+     "id": "gov",
+     "name": "中国政府网（国务院）",
+     "candidates": 2288,
+     "pages": 22,
+     "raw": 3156
+    },
+    {
+     "id": "pbc",
+     "name": "中国人民银行",
+     "candidates": 19,
+     "pages": 1,
+     "raw": 19
+    },
+    {
+     "id": "mof",
+     "name": "财政部",
+     "candidates": 59,
+     "pages": 3,
+     "raw": 59
+    },
+    {
+     "id": "ndrc",
+     "name": "国家发展改革委",
+     "candidates": 50,
+     "pages": 1,
+     "raw": 50
+    },
+    {
+     "id": "nfra",
+     "name": "国家金融监督管理总局",
+     "candidates": 8,
+     "pages": 4,
+     "raw": 44
+    }
+   ],
+   "newCount": 653,
+   "updatedCount": 0,
+   "removedCount": 0,
+   "errors": [
+    {
+     "source": "mof",
+     "msg": "正文抓取为空，跳过",
+     "url": "http://kjs.mof.gov.cn/zhengcefabu/202612/t20261215_4006613.htm"
+    },
+    {
+     "source": "mof",
+     "msg": "正文抓取为空，跳过",
+     "url": "http://nys.mof.gov.cn/czpjZhengCeFaBu_2_2/202611/t20261124_4005326.htm"
+    },
+    {
+     "source": "mof",
+     "msg": "正文抓取为空，跳过",
+     "url": "http://zyhj.mof.gov.cn/zcfb/202611/t20261103_4003960.htm"
+    },
+    {
+     "source": "mof",
+     "msg": "正文抓取为空，跳过",
+     "url": "http://jkw.mof.gov.cn/zhengcefabu/202610/t20261014_4002838.htm"
+    },
+    {
+     "source": "mof",
+     "msg": "正文抓取为空，跳过",
+     "url": "http://jrs.mof.gov.cn/zhengcefabu/phjr/202609/t20260929_3998312.htm"
+    },
+    {
+     "source": "mof",
+     "msg": "正文抓取为空，跳过",
+     "url": "http://jrs.mof.gov.cn/zhengcefabu/phjr/202609/t20260911_3997257.htm"
+    },
+    {
+     "source": "mof",
+     "msg": "正文抓取为空，跳过",
+     "url": "http://jkw.mof.gov.cn/zhengcefabu/202609/t20260901_3996425.htm"
+    },
+    {
+     "source": "mof",
+     "msg": "正文抓取为空，跳过",
+     "url": "http://kjs.mof.gov.cn/zhengcefabu/202608/t20260827_3996207.htm"
+    },
+    {
+     "source": "mof",
+     "msg": "正文抓取为空，跳过",
+     "url": "http://kjs.mof.gov.cn/zhengcefabu/202608/t20260805_3994927.htm"
+    },
+    {
+     "source": "mof",
+     "msg": "正文抓取为空，跳过",
+     "url": "http://jrs.mof.gov.cn/zhengcefabu/gszl/202607/t20260731_3994642.htm"
+    },
+    {
+     "source": "mof",
+     "msg": "正文抓取为空，跳过",
+     "url": "http://kjs.mof.gov.cn/zhengcefabu/202606/t20260630_3992536.htm"
+    },
+    {
+     "source": "mof",
+     "msg": "正文抓取为空，跳过",
+     "url": "http://kjs.mof.gov.cn/zhengcefabu/202606/t20260615_3991686.htm"
+    },
+    {
+     "source": "mof",
+     "msg": "正文抓取为空，跳过",
+     "url": "http://zwgls.mof.gov.cn/zcgz/202604/t20260424_3988356.htm"
+    },
+    {
+     "source": "mof",
+     "msg": "正文抓取为空，跳过",
+     "url": "http://nys.mof.gov.cn/czpjZhengCeFaBu_2_2/202603/t20260302_3984471.htm"
+    },
+    {
+     "source": "mof",
+     "msg": "正文抓取为空，跳过",
+     "url": "http://jrs.mof.gov.cn/zhengcefabu/phjr/202601/t20260119_3982164.htm"
+    },
+    {
+     "source": "mof",
+     "msg": "正文抓取为空，跳过",
+     "url": "http://jrs.mof.gov.cn/zhengcefabu/phjr/202601/t20260119_3982163.htm"
+    },
+    {
+     "source": "mof",
+     "msg": "正文抓取为空，跳过",
+     "url": "http://jrs.mof.gov.cn/zhengcefabu/phjr/202601/t20260119_3982162.htm"
+    },
+    {
+     "source": "mof",
+     "msg": "正文抓取为空，跳过",
+     "url": "http://jrs.mof.gov.cn/zhengcefabu/phjr/202601/t20260119_3982160.htm"
+    },
+    {
+     "source": "mof",
+     "msg": "正文抓取为空，跳过",
+     "url": "http://jrs.mof.gov.cn/zhengcefabu/phjr/202601/t20260119_3982158.htm"
+    },
+    {
+     "source": "mof",
+     "msg": "正文抓取为空，跳过",
+     "url": "http://zyhj.mof.gov.cn/zcfb/202601/t20260114_3981840.htm"
+    },
+    {
+     "source": "mof",
+     "msg": "正文抓取为空，跳过",
+     "url": "http://kjs.mof.gov.cn/zhengcefabu/202601/t20260112_3981685.htm"
+    },
+    {
+     "source": "mof",
+     "msg": "正文抓取为空，跳过",
+     "url": "http://jrs.mof.gov.cn/zhengcefabu/phjr/202512/t20251226_3980395.htm"
+    },
+    {
+     "source": "mof",
+     "msg": "正文抓取为空，跳过",
+     "url": "http://kjs.mof.gov.cn/zhengcefabu/202512/t20251225_3980202.htm"
+    },
+    {
+     "source": "mof",
+     "msg": "正文抓取为空，跳过",
+     "url": "http://jkw.mof.gov.cn/zhengcefabu/202512/t20251223_3979974.htm"
+    },
+    {
+     "source": "mof",
+     "msg": "正文抓取为空，跳过",
+     "url": "http://kjs.mof.gov.cn/zhengcefabu/202512/t20251218_3979556.htm"
+    },
+    {
+     "source": "mof",
+     "msg": "正文抓取为空，跳过",
+     "url": "http://kjs.mof.gov.cn/zhengcefabu/202511/t20251128_3977776.htm"
+    },
+    {
+     "source": "mof",
+     "msg": "正文抓取为空，跳过",
+     "url": "http://kjs.mof.gov.cn/zhengcefabu/202511/t20251110_3976068.htm"
+    },
+    {
+     "source": "mof",
+     "msg": "正文抓取为空，跳过",
+     "url": "http://kjs.mof.gov.cn/zhengcefabu/202511/t20251106_3975857.htm"
+    },
+    {
+     "source": "mof",
+     "msg": "正文抓取为空，跳过",
+     "url": "http://zcgls.mof.gov.cn/zhengcefabu/202510/t20251031_3975390.htm"
+    }
+   ],
+   "beforeCount": 74,
+   "afterCount": 727
+  },
+  {
+   "runAt": "2026-12-21 17:11:00",
+   "trigger": "initial_migration",
+   "successSources": [],
+   "newCount": 74,
+   "updatedCount": 0,
+   "removedCount": 0,
+   "errors": [],
+   "totalPolicies": 74
+  }
+ ],
+ "lastResult": {
+  "successSources": [
+   "gov",
+   "pbc",
+   "mof",
+   "ndrc",
+   "nfra"
+  ],
+  "newCount": 0,
+  "updatedCount": 0,
+  "errorCount": 29
+ }
+}

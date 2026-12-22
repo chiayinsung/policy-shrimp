@@ -1,0 +1,78 @@
+{
+  "schema": "policyshrimp-sources-v1",
+  "note": "仅接入允许公开访问的官方渠道：官方搜索接口、官方公开政策栏目。采集频率遵守 robots 与礼貌间隔，不绕过验证码、不模拟登录。",
+  "sources": [
+    {
+      "id": "gov",
+      "name": "中国政府网（国务院）",
+      "level": "国家级",
+      "region": "全国",
+      "org": "中国政府网",
+      "method": "json_api",
+      "endpoint": "https://sousuo.www.gov.cn/search-gov/data",
+      "params": {
+        "t": "zhengce",
+        "n": 50,
+        "timetype": "timeqb",
+        "sort": "score",
+        "sortType": 1,
+        "type": "gwyzcwjk"
+      },
+      "queries": ["信用卡", "消费贷款", "财政贴息", "个人贷款", "金融消费者", "普惠金融", "消费金融", "贷款 管理", "综合融资成本", "扩大消费", "以旧换新"],
+      "pages": 2,
+      "enabled": true
+    },
+    {
+      "id": "pbc",
+      "name": "中国人民银行",
+      "level": "国家级",
+      "region": "全国",
+      "org": "中国人民银行",
+      "method": "column_html",
+      "endpoint": "https://www.pbc.gov.cn/tiaofasi/144941/3581332/index.html",
+      "pagePattern": "https://www.pbc.gov.cn/tiaofasi/144941/3581332/index_{i}.html",
+      "pages": 3,
+      "enabled": true
+    },
+    {
+      "id": "mof",
+      "name": "财政部",
+      "level": "国家级",
+      "region": "全国",
+      "org": "财政部",
+      "method": "column_html",
+      "endpoint": "https://www.mof.gov.cn/zhengwuxinxi/zhengcefabu/",
+      "pagePattern": "https://www.mof.gov.cn/zhengwuxinxi/zhengcefabu/index_{i}.htm",
+      "pages": 3,
+      "enabled": true
+    },
+    {
+      "id": "ndrc",
+      "name": "国家发展改革委",
+      "level": "国家级",
+      "region": "全国",
+      "org": "国家发展改革委",
+      "method": "column_html",
+      "endpoint": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/",
+      "pagePattern": "https://www.ndrc.gov.cn/xxgk/zcfb/index_{i}.html",
+      "pages": 3,
+      "enabled": true
+    },
+    {
+      "id": "nfra",
+      "name": "国家金融监督管理总局",
+      "level": "国家级",
+      "region": "全国",
+      "org": "国家金融监督管理总局",
+      "method": "nfra_json_api",
+      "endpoint": "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild",
+      "itemIds": [
+        {"id": 926, "name": "政策法规"},
+        {"id": 931, "name": "行政处罚"}
+      ],
+      "pageSize": 18,
+      "pages": 2,
+      "enabled": true
+    }
+  ]
+}
