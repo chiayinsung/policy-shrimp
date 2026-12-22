@@ -45,6 +45,9 @@ SOURCES_FILE = DATA / 'sources.json'
 POLICIES_FILE = DATA / 'policies.json'
 LOG_FILE = DATA / 'update-log.json'
 
+sys.path.insert(0, str(HERE))
+import meta as meta_extractor
+
 UA = {
     'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
                   '(KHTML, like Gecko) Chrome/120.0 Safari/537.36',
@@ -124,19 +127,14 @@ def norm_title(t):
     return re.sub(r'[^\u4e00-\u9fa5A-Za-z0-9]', '', str(t or '')).lower()
 
 
+# 日期与文号统一由 collector/meta.py 的结构化提取器负责。
+# 已废除旧 date_of / wenhao_of：禁止从正文任意位置抓取首个日期或历史文号。
 def date_of(text):
-    m = re.search(r'(20\d{2})[-/年.](\d{1,2})[-/月.](\d{1,2})', str(text or ''))
-    if m:
-        return '%s-%02d-%02d' % (m.group(1), int(m.group(2)), int(m.group(3)))
-    m = re.search(r'(20\d{2})[-/年.](\d{1,2})', str(text or ''))
-    if m:
-        return '%s-%02d' % (m.group(1), int(m.group(2)))
-    return ''
+    return ''  # 已弃用：发布日期只来源于结构化元数据，见 meta.extract_metadata
 
 
 def wenhao_of(text):
-    m = re.search(r'[\u4e00-\u9fa5]{1,12}\s*[〔\[]\s*20\d{2}\s*[〕\]]\s*第?\s*\d+\s*号', str(text or ''))
-    return clean(m.group(0)) if m else ''
+    return ''  # 已弃用：本文件文号只来源于结构化元数据/标题/正文开头，见 meta.extract_metadata
 
 
 def biz_of(text):
@@ -277,6 +275,10 @@ def collect_gov(src):
                     'date': date, 'summary': clean(it.get('summary')).replace('<em>', '').replace('</em>', '')[:260],
                     'sourceId': 'gov', 'sid': 'gov', 'source': '中国政府网·政策检索接口',
                     'region': '全国', 'level': '国家级',
+                    '_listHint': {'date': date, 'org': org, 'title': t,
+                                  'wenhao': clean(it.get('pcode') or it.get('wenhao') or '')},
+                    '_apiData': {'publishDate': clean(it.get('pubtime') or date), 'docTitle': t,
+                                 'documentNo': clean(it.get('pcode') or it.get('wenhao') or '')},
                 })
             if len(rows) < int(base_params.get('n', 50)):
                 break
@@ -306,11 +308,24 @@ def collect_column(src, pattern_key='pagePattern'):
             if not h.startswith('http') or h.startswith('javascript'):
                 continue
             stats['raw'] += 1
+            # 官方列表页行内结构化日期（仅取列表行标注，不从正文猜测）
+            row_text = ''
+            p = a.getparent()
+            for _ in range(3):
+                if p is None:
+                    break
+                row_text = clean(p.text_content())
+                if re.search(r'20\d{2}[-/.年]\d{1,2}', row_text):
+                    break
+                p = p.getparent()
+            mdate = re.search(r'(20\d{2})[-/.年](\d{1,2})[-/.月](\d{1,2})', row_text)
+            list_date = '%s-%02d-%02d' % (mdate.group(1), int(mdate.group(2)), int(mdate.group(3))) if mdate else ''
             out.append({
                 'title': t, 'url': h, 'org': src['org'],
-                'date': '', 'wenhao': '', 'summary': '',
+                'date': list_date, 'wenhao': '', 'summary': '',
                 'sourceId': src['id'], 'sid': src['id'], 'source': src['name'],
                 'region': src.get('region', '全国'), 'level': src.get('level', '国家级'),
+                '_listHint': {'date': list_date, 'title': t, 'org': src['org']},
             })
         time.sleep(POLITE_SECONDS)
     return out, stats
@@ -344,7 +359,7 @@ def collect_nfra(src):
                 if dj and dj.get('rptCode') == 200:
                     dd = dj.get('data') or {}
                     clob = dd.get('docClob') or ''
-                    text = clean(clob)[:200000] if clob else ''
+                    text = meta_extractor.clean_body_text(clob)[:200000] if clob else ''
                     wenhao = clean(dd.get('documentNo')) or ''
                     date = clean(dd.get('publishDate'))[:10] or date
                 out.append({
@@ -352,7 +367,8 @@ def collect_nfra(src):
                     'date': date, 'wenhao': wenhao, 'summary': clean(it.get('docSummary'))[:260],
                     'sourceId': 'nfra', 'sid': 'nfra', 'source': src['name'] + '·' + item.get('name', ''),
                     'region': '全国', 'level': '国家级',
-                    '_text': text,
+                    '_text': text, '_apiData': dj.get('data') if dj else None,
+                    '_listHint': {'date': date, 'org': src['org'], 'title': t, 'wenhao': wenhao},
                 })
                 time.sleep(POLITE_SECONDS)
     return out, stats
@@ -496,28 +512,46 @@ def main():
             continue
         if c.get('wenhao') and combo in by_fp:
             continue
-        # 抓正文（增量核心）：若采集器已直接取得正文（如 nfra 官方 JSON 接口），直接采用
-        if c.get('_text'):
-            text, atts = c['_text'], []
+        # 抓正文 + 结构化元数据（增量核心）
+        if c.get('_apiData') and c.get('_text'):
+            m = meta_extractor.extract_metadata(
+                c['url'], api_data=c['_apiData'], list_hint=c.get('_listHint'), fallback_org=c['org'])
+            text, atts = m['text'], m['attachments']
         else:
-            text, atts = extract_body(c['url'])
+            resp = fetch(c['url'], tries=2)
+            if resp is None:
+                run['errors'].append({'source': c['sourceId'], 'msg': '详情页访问失败，跳过', 'url': c['url']})
+                continue
+            m = meta_extractor.extract_metadata(
+                c['url'], response=resp, api_data=c.get('_apiData'),
+                list_hint=c.get('_listHint'), fallback_org=c['org'])
+            text, atts = m['text'], m['attachments']
         if not text and not atts:
             run['errors'].append({'source': c['sourceId'], 'msg': '正文抓取为空，跳过', 'url': c['url']})
             continue
-        blob = (c['title'] + ' ' + text + ' ' + ' '.join(a.get('text', '') for a in atts))[:4000]
+        official_title = m['officialTitle']
+        title = c['title'] if official_title == meta_extractor.UNKNOWN else official_title
+        blob = (title + ' ' + text + ' ' + ' '.join(a.get('text', '') for a in atts))[:4000]
         if not BIZ.search(blob):
             continue  # 业务无关，静默过滤
         cfp = content_fp(text, atts)
-        date = c.get('date') or date_of((atts[0]['text'] if atts else '') or text)
-        wenhao = c.get('wenhao') or wenhao_of((atts[0]['text'] if atts else '') or text)
+        date = m['publishDate'] if m['publishDate'] != meta_extractor.UNKNOWN else meta_extractor.UNKNOWN
+        wenhao = m['wenhao'] if m['wenhao'] != meta_extractor.UNKNOWN else ''
+        # 官方元数据纠正后重新计算指纹（避免同一文件因旧错误元数据重复入库）
+        fp = fingerprint(title, m['org'], wenhao, date, c['url'])
         pid = 'c' + hashlib.md5(c['url'].encode()).hexdigest()[:10]
         idx = {
-            'id': pid, 'title': c['title'], 'wenhao': wenhao, 'org': c['org'],
-            'date': date, 'source': c['source'], 'sourceId': c['sourceId'], 'sid': c['sid'],
+            'id': pid, 'title': title, 'officialTitle': official_title,
+            'wenhao': wenhao, 'org': m['org'],
+            'date': date, 'publishDate': m['publishDate'], 'writtenDate': m['writtenDate'],
+            'effectiveDate': m['effectiveDate'], 'expiryDate': m['expiryDate'],
+            'collectedDate': m['collectedDate'],
+            'source': c['source'], 'sourceId': c['sourceId'], 'sid': c['sid'],
             'level': c.get('level', '国家级'), 'region': c.get('region', '全国'),
             'applyRegion': c.get('region', '全国'),
-            'bizCategory': biz_of(blob), 'docType': doc_type_of(c['title']),
-            'effectStatus': '有效' if '有效' in (text or '')[:1000] else '未标注',
+            'bizCategory': biz_of(blob), 'docType': m['docType'], 'docSubType': m['docSubType'],
+            'effectStatus': m['effectStatus'],
+            'metaSources': m['metaSources'], 'qualityFlags': m['qualityFlags'],
             'topicLevel': '', 'topicReason': '', 'centralRef': '',
             'related': [], 'versions': [], 'fingerprint': fp, 'contentFingerprint': cfp,
             'originalUrl': c['url'], 'url': c['url'],
