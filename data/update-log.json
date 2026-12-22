@@ -1,8 +1,63 @@
 {
  "schema": "policyshrimp-updatelog-v1",
- "lastRun": "2026-12-21 17:31:25",
+ "lastRun": "2026-12-22 06:03:43",
  "note": "初始状态：由现有 V7.1 静态库迁移生成，尚未经过云端定时任务。首次 GitHub Actions 运行后将追加真实采集记录。",
  "runs": [
+  {
+   "runAt": "2026-12-22 06:03:43",
+   "trigger": "schedule",
+   "successSources": [
+    "gov",
+    "pbc",
+    "mof",
+    "ndrc",
+    "nfra"
+   ],
+   "failedSources": [],
+   "sourceStats": [
+    {
+     "id": "gov",
+     "name": "中国政府网（国务院）",
+     "candidates": 2288,
+     "pages": 22,
+     "raw": 3156
+    },
+    {
+     "id": "pbc",
+     "name": "中国人民银行",
+     "candidates": 19,
+     "pages": 1,
+     "raw": 19
+    },
+    {
+     "id": "mof",
+     "name": "财政部",
+     "candidates": 59,
+     "pages": 3,
+     "raw": 59
+    },
+    {
+     "id": "ndrc",
+     "name": "国家发展改革委",
+     "candidates": 50,
+     "pages": 1,
+     "raw": 50
+    },
+    {
+     "id": "nfra",
+     "name": "国家金融监督管理总局",
+     "candidates": 8,
+     "pages": 4,
+     "raw": 44
+    }
+   ],
+   "newCount": 20,
+   "updatedCount": 0,
+   "removedCount": 0,
+   "errors": [],
+   "beforeCount": 727,
+   "afterCount": 747
+  },
   {
    "runAt": "2026-12-21 17:31:25",
    "trigger": "schedule",
@@ -424,8 +479,8 @@
    "ndrc",
    "nfra"
   ],
-  "newCount": 0,
+  "newCount": 20,
   "updatedCount": 0,
-  "errorCount": 29
+  "errorCount": 0
  }
 }
