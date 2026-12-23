@@ -1,8 +1,8 @@
 {
  "schema": "policyshrimp-index-v1",
- "generatedAt": "2026-12-22 11:01:42",
- "count": 750,
- "lastRun": "2026-12-22 10:56:24",
+ "generatedAt": "2026-12-23 01:21:27",
+ "count": 751,
+ "lastRun": "2026-12-23 01:17:45",
  "policies": [
   {
    "id": "v7573a8cc5b2",
@@ -44067,6 +44067,52 @@
     "effectiveDate": "待核实"
    },
    "qualityStatus": "verified"
+  },
+  {
+   "id": "c2133890582",
+   "title": "关于开展数据赋能服务业扩能提质行动的通知(发改数据〔2026〕1801号)",
+   "officialTitle": "关于开展数据赋能服务业扩能提质行动的通知(发改数据〔2026〕1801号)",
+   "wenhao": "发改数据〔2026〕1801号",
+   "org": "国家发展改革委",
+   "date": "2026-12-23",
+   "publishDate": "2026-12-23",
+   "writtenDate": "2026-12-09",
+   "effectiveDate": "待核实",
+   "expiryDate": "待核实",
+   "collectedDate": "2026-12-23",
+   "source": "国家发展改革委",
+   "sourceId": "ndrc",
+   "sid": "ndrc",
+   "level": "国家级",
+   "region": "全国",
+   "applyRegion": "全国",
+   "bizCategory": "普惠金融",
+   "docType": "政策原文",
+   "docSubType": "通知",
+   "effectStatus": "待核实",
+   "metaSources": [
+    "publishDate:meta.PubDate",
+    "wenhao:官方标题"
+   ],
+   "qualityFlags": [
+    "效力状态未获官方明确标注，未默认设为有效"
+   ],
+   "topicLevel": "",
+   "topicReason": "",
+   "centralRef": "",
+   "related": [],
+   "versions": [],
+   "fingerprint": "9e2fe4a04e68872efe5fec7c587e0ec8",
+   "contentFingerprint": "8f98851320d4185dcc05acf8d1a08872",
+   "originalUrl": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202612/t20261223_1410783.html",
+   "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202612/t20261223_1410783.html",
+   "summary": "发布时间：2026/12/23 来源：数据局 [ 打印 ] 发布时间：2026/12/23 国家发展改革委 国家数据局关于开展数据赋能服务业扩能提质行动的通知发改数据〔2026〕1801号各省、自治区、直辖市及计划单列市、新疆生产建设兵团发展改革委、数据管理部门： 为贯彻落实《国务院关于推进服务业扩能提质的意见》有关部署，国家发展改革委、国家数据局决定组织开展数据赋能服务业扩能提质行动，全面激活服务业领域数据要素潜能，加强服务业数据安全",
+   "textState": "完整正文",
+   "hasDetail": true,
+   "detailFile": "details/c2133890582.json",
+   "tags": [],
+   "origin": "cloud_collect",
+   "builtAt": "2026-12-23"
   }
  ]
 }
