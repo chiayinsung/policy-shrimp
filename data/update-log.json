@@ -1,8 +1,84 @@
 {
  "schema": "policyshrimp-updatelog-v1",
- "lastRun": "2026-12-25 01:16:57",
+ "lastRun": "2026-12-25 05:05:15",
  "note": "初始状态：由现有 V7.1 静态库迁移生成，尚未经过云端定时任务。首次 GitHub Actions 运行后将追加真实采集记录。",
  "runs": [
+  {
+   "runAt": "2026-12-25 05:05:15",
+   "trigger": "schedule",
+   "successSources": [
+    "gov",
+    "pbc",
+    "mof",
+    "ndrc",
+    "nfra"
+   ],
+   "failedSources": [],
+   "sourceStats": [
+    {
+     "id": "gov",
+     "name": "中国政府网（国务院）",
+     "candidates": 2288,
+     "pages": 22,
+     "raw": 3156
+    },
+    {
+     "id": "pbc",
+     "name": "中国人民银行",
+     "candidates": 19,
+     "pages": 1,
+     "raw": 19
+    },
+    {
+     "id": "mof",
+     "name": "财政部",
+     "candidates": 59,
+     "pages": 3,
+     "raw": 59
+    },
+    {
+     "id": "ndrc",
+     "name": "国家发展改革委",
+     "candidates": 52,
+     "pages": 1,
+     "raw": 52
+    },
+    {
+     "id": "nfra",
+     "name": "国家金融监督管理总局",
+     "candidates": 8,
+     "pages": 4,
+     "raw": 44
+    }
+   ],
+   "newCount": 0,
+   "updatedCount": 0,
+   "removedCount": 0,
+   "errors": [
+    {
+     "source": "ndrc",
+     "msg": "正文抓取为空，跳过",
+     "url": "https://www.ndrc.gov.cn/xxgk/jd/zctj/202611/t20261123_1409033.html"
+    },
+    {
+     "source": "ndrc",
+     "msg": "正文抓取为空，跳过",
+     "url": "https://www.ndrc.gov.cn/xxgk/jd/zctj/202611/t20261103_1408536.html"
+    },
+    {
+     "source": "ndrc",
+     "msg": "正文抓取为空，跳过",
+     "url": "https://www.ndrc.gov.cn/xxgk/jd/zctj/202611/t20261104_1408599.html"
+    },
+    {
+     "source": "ndrc",
+     "msg": "正文抓取为空，跳过",
+     "url": "https://www.ndrc.gov.cn/xxgk/jd/zctj/202610/t20261016_1408203.html"
+    }
+   ],
+   "beforeCount": 756,
+   "afterCount": 756
+  },
   {
    "runAt": "2026-12-25 01:16:57",
    "trigger": "schedule",
@@ -1261,6 +1337,6 @@
   ],
   "newCount": 0,
   "updatedCount": 0,
-  "errorCount": 6
+  "errorCount": 4
  }
 }
