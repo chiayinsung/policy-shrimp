@@ -1,8 +1,8 @@
 {
  "schema": "policyshrimp-index-v1",
- "generatedAt": "2026-12-29 06:01:55",
- "count": 760,
- "lastRun": "2026-12-29 05:58:14",
+ "generatedAt": "2026-12-29 11:03:07",
+ "count": 762,
+ "lastRun": "2026-12-29 10:59:24",
  "policies": [
   {
    "id": "v7573a8cc5b2",
@@ -44530,6 +44530,103 @@
    "hasDetail": true,
    "detailFile": "details/c57eb26c05c.json",
    "tags": [],
+   "origin": "cloud_collect",
+   "builtAt": "2026-12-29"
+  },
+  {
+   "id": "cb00217ce40",
+   "title": "关于延续并优化实施财政金融协同促内需政策有关工作的通知",
+   "officialTitle": "关于延续并优化实施财政金融协同促内需政策有关工作的通知",
+   "wenhao": "财金〔2026〕165号",
+   "org": "商务部、中国人民银行、金融监管总局",
+   "date": "2026-12-29",
+   "publishDate": "2026-12-29",
+   "writtenDate": "2026-12-28",
+   "effectiveDate": "2027-01-01",
+   "expiryDate": "待核实",
+   "collectedDate": "2026-12-29",
+   "source": "财政部",
+   "sourceId": "mof",
+   "sid": "mof",
+   "level": "国家级",
+   "region": "全国",
+   "applyRegion": "全国",
+   "bizCategory": "财政贴息",
+   "docType": "政策原文",
+   "docSubType": "通知",
+   "effectStatus": "尚未生效",
+   "metaSources": [
+    "publishDate:meta.PubDate",
+    "effectiveDate:正文明确施行条款",
+    "wenhao:正文开头发文标识"
+   ],
+   "qualityFlags": [
+    "发布机构与信源默认机关不一致，已按官方元数据修正"
+   ],
+   "topicLevel": "",
+   "topicReason": "",
+   "centralRef": "",
+   "related": [],
+   "versions": [],
+   "fingerprint": "3aff75ac830f44291a94db70ee7c4a8f",
+   "contentFingerprint": "34aab40dce5be9fd406a2c7c848d14dd",
+   "originalUrl": "http://jrs.mof.gov.cn/zhengcefabu/phjr/202612/t20261229_4007619.htm",
+   "url": "http://jrs.mof.gov.cn/zhengcefabu/phjr/202612/t20261229_4007619.htm",
+   "summary": "财金〔2026〕165号 各省、自治区、直辖市、计划单列市财政厅（局）、发展改革委、工业和信息化主管部门、商务主管部门，新疆生产建设兵团财政局、发展改革委、工业和信息化局、商务局，财政部各地监管局，中国人民银行上海总部及各省、自治区、直辖市、计划单列市分行，金融监管总局各监管局，相关银行，相关政府性融资担保、再担保机构： 为贯彻落实党中央、国务院关于扩大内需的决策部署，充分发挥财政金融协同促内需政策效应，助力激发民间投资，促进居民消费，",
+   "textState": "完整正文",
+   "hasDetail": true,
+   "detailFile": "details/cb00217ce40.json",
+   "tags": [
+    "财政贴息"
+   ],
+   "origin": "cloud_collect",
+   "builtAt": "2026-12-29"
+  },
+  {
+   "id": "c1da43e491e",
+   "title": "关于2027年实施大规模设备更新和消费品以旧换新政策的通知(发改环资〔2026〕1897号)",
+   "officialTitle": "关于2027年实施大规模设备更新和消费品以旧换新政策的通知(发改环资〔2026〕1897号)",
+   "wenhao": "发改环资〔2026〕1897号",
+   "org": "国家发展改革委",
+   "date": "2026-12-29",
+   "publishDate": "2026-12-29",
+   "writtenDate": "2026-12-28",
+   "effectiveDate": "待核实",
+   "expiryDate": "待核实",
+   "collectedDate": "2026-12-29",
+   "source": "国家发展改革委",
+   "sourceId": "ndrc",
+   "sid": "ndrc",
+   "level": "国家级",
+   "region": "全国",
+   "applyRegion": "全国",
+   "bizCategory": "以旧换新",
+   "docType": "政策原文",
+   "docSubType": "通知",
+   "effectStatus": "待核实",
+   "metaSources": [
+    "publishDate:meta.PubDate",
+    "wenhao:官方标题"
+   ],
+   "qualityFlags": [
+    "效力状态未获官方明确标注，未默认设为有效"
+   ],
+   "topicLevel": "",
+   "topicReason": "",
+   "centralRef": "",
+   "related": [],
+   "versions": [],
+   "fingerprint": "64285be736b54c08cce5ce71214a1f31",
+   "contentFingerprint": "2395bca0f0a4c3e8021ff568de74809e",
+   "originalUrl": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202612/t20261229_1410918.html",
+   "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202612/t20261229_1410918.html",
+   "summary": "国家发展改革委 财政部关于2027年实施大规模 设备更新和消费品以旧换新政策的通知 发改环资〔2026〕1897号 各省、自治区、直辖市人民政府，国务院各部委、各直属机构： 为全面贯彻党的二十大和二十届历次全会精神，认真落实中央经济工作会议部署，根据《推动大规模设备更新和消费品以旧换新行动方案》（国发〔2024〕7号），经国务院同意，现就2027年实施大规模设备更新和消费品以旧换新政策通知如下。 一、深入推进设备更新 （一）优化设备更新",
+   "textState": "完整正文",
+   "hasDetail": true,
+   "detailFile": "details/c1da43e491e.json",
+   "tags": [
+    "以旧换新"
+   ],
    "origin": "cloud_collect",
    "builtAt": "2026-12-29"
   }
