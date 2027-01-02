@@ -1,8 +1,8 @@
 {
  "schema": "policyshrimp-index-v1",
- "generatedAt": "2027-01-02 04:59:32",
+ "generatedAt": "2027-01-02 10:48:36",
  "count": 770,
- "lastRun": "2027-01-02 04:55:55",
+ "lastRun": "2027-01-02 10:45:11",
  "policies": [
   {
    "id": "v7573a8cc5b2",
